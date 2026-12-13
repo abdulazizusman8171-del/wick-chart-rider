@@ -35,7 +35,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
 nav .links{display:flex;gap:18px;margin-left:auto;font-weight:600}
 nav .links a{text-decoration:none;color:var(--mute)}
 nav .links a:hover{color:var(--ink)}
-@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:0;row-gap:4px}nav .btn{margin-left:auto;padding:10px 14px;font-size:15px}nav .links{order:3;flex-basis:100%;margin:0 -20px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none;gap:20px;white-space:nowrap}nav .links::-webkit-scrollbar{display:none}nav .links a{padding:8px 0;flex:none}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2C17 9 23 12 23 20a10 10 0 0 1-20 0c0-5 3-7 5-11 1 3 2 4 4 5 0-5-1-8 1-12z" fill="#ff7a2f"/><path d="M13 14c3 3 5 5 5 8a5 5 0 0 1-10 0c0-3 2-4 5-8z" fill="#ffc44d"/></svg><span class="tk">$WICK</span></a>
@@ -46,7 +46,7 @@ nav .links a:hover{color:var(--ink)}
 <style>
 #top{padding:40px 0 56px;background:var(--bg)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,74px)}
+.hero h1{font-size:clamp(34px,6.4vw,74px)}
 .hero p.lead{font-size:19px;color:var(--mute);max-width:34ch}
 .ca{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
 .ca code{color:var(--gold);overflow-wrap:anywhere;flex:1}
@@ -60,7 +60,8 @@ nav .links a:hover{color:var(--ink)}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 12px;font-weight:800;flex-wrap:wrap}
 .hud span b{font-family:Bungee;font-weight:400;font-size:22px;color:var(--gold);margin-left:6px}
 .shield{color:var(--up)}
-.screen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#120a22;touch-action:none}
+.screen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-height:calc(100svh - 170px);min-height:260px;width:100%;background:#120a22;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.screen{aspect-ratio:4/5}.cab{padding:10px;border-radius:20px}.hud{font-size:14px;padding:2px 4px 10px}.hud span b{font-size:18px}.over h3{font-size:26px}.over p{font-size:14px}.over input{width:100%}.over form .btn{width:100%;justify-content:center}}
 canvas{display:block;width:100%;height:100%}
 .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#120a22d9;color:#f6eefc}
 .over[hidden]{display:none}
@@ -107,6 +108,7 @@ canvas{display:block;width:100%;height:100%}
 
 <style>
 section.band{padding:72px 0}
+@media(max-width:600px){section.band{padding:48px 0}#top{padding:24px 0 40px}.hero{gap:28px}.hero p.lead{font-size:17px}.intro{font-size:16px}.card{padding:18px}}
 .alt{background:var(--bg2)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px}
@@ -398,7 +400,7 @@ function idle() {
   if (!track.length) { drawBg(); return; }
   drawBg(); drawTrack();
   const g = heightAt(camX + PX());
-  drawFlame(PX(), g.pit ? H*0.6 : g.y, Math.max(1, W/360), performance.now()/1000);
+  drawFlame(PX(), g.pit ? H*0.6 : g.y, Math.max(1, Math.min(W/360, H/240)), performance.now()/1000);
 }
 
 function jump() {
@@ -426,7 +428,7 @@ function end(why) {
 function loop(now) {
   if (!running) return;
   const dt = Math.min((now - last)/1000, 0.04); last = now; t += dt;
-  const s = Math.max(1, W/360), x = camX + PX();
+  const s = Math.max(1, Math.min(W/360, H/240)), x = camX + PX();
   const here = heightAt(x), ahead = heightAt(x + 4);
   const slope = (ahead.y - here.y) / 4; // + means downhill
   speed = Math.min(W*1.1, Math.max(W*0.22, speed + (W*0.012 + slope*W*0.5)*dt));
