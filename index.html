@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$WICK Chart Rider</title>
+<meta name="claude:search" content="A token launch website for $WICK with a playable runner game called Chart Rider, where the token's own price chart becomes the terrain: pumps are hills, dumps are slopes and big red candles are rug pits to jump. Players connect a Solana wallet, save scores to a leaderboard, and holders get a shield perk. It also has tokenomics, how-to-buy steps and a roadmap, set on a deep plum night background with flame orange accents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 32'%3E%3Cpath d='M13 2C17 9 23 12 23 20a10 10 0 0 1-20 0c0-5 3-7 5-11 1 3 2 4 4 5 0-5-1-8 1-12z' fill='%23ff7a2f'/%3E%3Cpath d='M13 14c3 3 5 5 5 8a5 5 0 0 1-10 0c0-3 2-4 5-8z' fill='%23ffc44d'/%3E%3C/svg%3E">
+<meta property="og:title" content="$WICK: the chart is the level">
+<meta property="og:description" content="Ride the $WICK chart. Pumps are hills, dumps are slopes, rugs are pits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f2e;--bg2:#251642;--ink:#f6eefc;--mute:#bfaedb;--fire:#ff7a2f;--gold:#ffc44d;--up:#2fd27a;--down:#ff3b5c;--line:#3a2860}
+:root[data-theme=light]{color-scheme:light;--bg:#fff4ea;--bg2:#ffe6d1;--ink:#23123a;--mute:#6a5585;--line:#f2c9a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bungee,Outfit,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,46px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{font:800 16px Outfit,sans-serif;border:0;border-radius:14px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--fire);color:#1a0f2e;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-family:Bungee;font-size:22px;display:flex;align-items:center;gap:8px;text-decoration:none}
+nav .links{display:flex;gap:18px;margin-left:auto;font-weight:600}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2C17 9 23 12 23 20a10 10 0 0 1-20 0c0-5 3-7 5-11 1 3 2 4 4 5 0-5-1-8 1-12z" fill="#ff7a2f"/><path d="M13 14c3 3 5 5 5 8a5 5 0 0 1-10 0c0-3 2-4 5-8z" fill="#ffc44d"/></svg><span class="tk">$WICK</span></a>
+  <div class="links"><a href="#play">Play</a><a href="#utility">Utility</a><a href="#tokenomics">Tokenomics</a><a href="#buy">How to buy</a><a href="#roadmap">Roadmap</a></div>
+  <button class="btn" id="connect" type="button">Connect wallet</button>
+</div></nav>
+
+<style>
+#top{padding:40px 0 56px;background:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,74px)}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:34ch}
+.ca{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
+.ca code{color:var(--gold);overflow-wrap:anywhere;flex:1}
+.ca button{font:600 14px Outfit;border:0;border-radius:10px;background:var(--line);color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* game housing */
+.cab{background:var(--bg2);border:2px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 80px -30px #ff7a2f55}
+.hud #trackname{color:var(--mute);font-size:14px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 12px;font-weight:800;flex-wrap:wrap}
+.hud span b{font-family:Bungee;font-weight:400;font-size:22px;color:var(--gold);margin-left:6px}
+.shield{color:var(--up)}
+.screen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#120a22;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#120a22d9;color:#f6eefc}
+.over[hidden]{display:none}
+.over h3{font-size:clamp(26px,4vw,40px);color:var(--fire)}
+.over p{margin:0 0 14px;color:#cdbde6}
+.over form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.over input{font:16px Outfit;padding:10px 12px;border-radius:12px;border:2px solid #3a2860;background:#1a0f2e;color:#fff;width:180px;min-height:44px}
+.keys{font-size:13px;color:var(--mute);text-align:center;padding-top:10px}
+</style>
+<header id="top"><div class="wrap hero">
+  <div>
+    <h1>The chart is the level.</h1>
+    <p class="lead"><span class="tk">$WICK</span> turns its own price chart into a game. Every candle becomes terrain: pumps are hills, dumps are slopes, and rugs are pits you jump. Same track for everyone, every day.</p>
+    <div class="ca"><span>CA</span><code id="ca"></code><button type="button" id="copyca">Copy</button></div>
+    <div class="ctas"><a class="btn" href="#buy">Buy <span class="tk">$WICK</span></a><a class="btn ghost" id="xlink" href="#" rel="noopener">Join on X</a></div>
+    <p class="sample">Contract address, socials and token numbers are placeholders until launch.</p>
+  </div>
+  <div class="cab" id="play">
+    <div class="hud"><span>Score<b id="score">0</b></span><span>Best<b id="best">0</b></span><span id="trackname">Loading track</span><span class="shield" id="shieldtxt">No shield</span></div>
+    <div class="screen" id="screen">
+      <canvas id="cv" aria-label="Chart Rider game"></canvas>
+      <div class="over" id="over">
+        <div>
+          <h3 id="otitle">Chart Rider</h3>
+          <p id="omsg">Tap, Space or ↑ to jump (double jump works). Clear the RUG pits, grab the gold coins on big green candles.</p>
+          <form id="saveform" hidden><input id="pname" maxlength="14" placeholder="Your name" autocomplete="off"><button class="btn" type="submit">Save score</button></form>
+          <button class="btn" id="start" type="button">Play</button>
+        </div>
+      </div>
+    </div>
+    <div class="keys">Holders get a shield that saves them from one rug pit per run. Connect a wallet that holds <span class="tk">$WICK</span> to unlock it.</div>
+  </div>
+</div></header>
+
+<style>
+.strip{background:var(--fire);color:#1a0f2e}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px 20px}
+.strip div{font-weight:600}
+.strip b{display:block;font-family:Bungee;font-weight:400;font-size:clamp(20px,3vw,30px)}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="strip" aria-label="Key numbers"><div class="wrap" id="stats"></div></section>
+
+<style>
+section.band{padding:72px 0}
+.alt{background:var(--bg2)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px}
+.alt .card{background:var(--bg)}
+.card h3{font-size:22px;color:var(--fire)}
+.card p{margin:0;color:var(--mute)}
+.card svg{margin-bottom:12px}
+.intro{max-width:60ch;color:var(--mute);font-size:18px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="utility"><div class="wrap">
+  <h2>A game the chart builds</h2>
+  <p class="intro">Most tokens bolt a game on. Here the market itself is the level designer, so every buy and sell changes what tomorrow's run looks like.</p>
+  <div class="grid3" id="utils"></div>
+</div></section>
+
+<style>
+.tok{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.big{font-family:Bungee;font-size:clamp(44px,8vw,88px);line-height:1;color:var(--gold)}
+.bars{display:grid;gap:14px}
+.bar .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.bar .track{height:16px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px}
+@media(max-width:860px){.tok{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tokenomics"><div class="wrap tok">
+  <div>
+    <h2>Tokenomics</h2>
+    <div class="big" id="supply"></div>
+    <p class="intro">Total supply. Fair launch, no presale, liquidity burned at migration.</p>
+  </div>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px;counter-reset:s}
+.step{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--fire);color:#1a0f2e;font-family:Bungee;display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:18px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="buy"><div class="wrap">
+  <h2>How to buy</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:4px solid var(--line)}
+.ph{padding:20px 18px 0 0;position:relative}
+.ph::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--line)}
+.ph.done::before{background:var(--up)}
+.ph.now::before{background:var(--fire);box-shadow:0 0 0 6px #ff7a2f44}
+.ph h3{font-size:18px;margin-top:8px}
+.ph ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:860px){.road{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--line);padding-left:20px}.ph{padding:0 0 24px}.ph::before{left:-32px;top:2px}}
+</style>
+<section class="band" id="roadmap"><div class="wrap">
+  <h2>Roadmap</h2>
+  <div class="road" id="road"></div>
+</div></section>
+
+<style>
+.board{max-width:620px}
+.board ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.board li{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:600}
+.board li .r{font-family:Bungee;width:30px;color:var(--fire)}
+.board li .s{margin-left:auto;font-family:Bungee;color:var(--gold)}
+.board .empty{color:var(--mute)}
+.lbwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.lbwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="board"><div class="wrap lbwrap">
+  <div>
+    <h2>Leaderboard</h2>
+    <p class="intro" id="lbnote"></p>
+    <a class="btn" href="#play">Play again</a>
+  </div>
+  <div class="board"><ol id="lb"></ol></div>
+</div></section>
+
+<style>
+footer{background:var(--fire);color:#1a0f2e;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .logo{font-size:28px}
+footer .soc{display:flex;gap:12px}
+footer .soc a{font-weight:800;background:#1a0f2e;color:#fff;padding:10px 16px;border-radius:12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer p{flex-basis:100%;margin:0;font-size:13px;max-width:80ch}
+</style>
+<footer><div class="wrap">
+  <span class="logo"><span class="tk">$WICK</span></span>
+  <div class="soc" id="soc"></div>
+  <p><span class="tk">$WICK</span> is a meme token with no intrinsic value or expectation of financial return. It is not an investment. Crypto is volatile; only use what you can afford to lose.</p>
+</div></footer>
+
+<script>
+{
+/* ===== Edit this block to rebrand for each launch ===== */
+const CONFIG = {
+  ticker: "$WICK",
+  contract: "Coming at launch",          // token mint address
+  mint: "",                               // same address, used for the holder check
+  pool: "",
+  api: "",                                // leaderboard Worker URL; empty = scores saved on each device only                               // pool address on GeckoTerminal: the live chart becomes the track
+  rpc: "https://api.mainnet-beta.solana.com",
+  buyUrl: "https://pump.fun",
+  x: "https://x.com", telegram: "https://t.me",
+  supply: "1,000,000,000",
+  stats: [["Chain","Solana"],["Tax","0 / 0"],["LP","Burned"],["Mint","Revoked"]],
+  split: [["Bonding curve / LP",80,"var(--fire)"],["Game rewards",10,"var(--up)"],["Marketing",6,"var(--gold)"],["Dev",4,"#9b7bd8"]],
+  utils: [
+    ["Price action = level design","At launch the track is read from the live chart. A big pump makes a ramp; a hard dump opens a rug pit. Holders shape the game by trading.","M4 20h16M7 16V8M12 16V4M17 16v-6"],
+    ["Holder shield","Wallets holding $WICK start each run with a shield that bounces them out of one rug pit.","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
+    ["Weekly board","Top scores each week get featured on X and a share of the game-rewards wallet.","M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"]
+  ],
+  steps: [
+    ["Get Phantom","Install the Phantom wallet app or browser extension and create a wallet."],
+    ["Add SOL","Buy SOL in Phantom or send it from an exchange you already use."],
+    ["Swap for $WICK","Open the buy link, paste the contract address and swap your SOL."],
+    ["Play and hold","Connect the same wallet here to unlock your shield in Chart Rider."]
+  ],
+  road: [
+    ["done","Spark",["Token launch","Chart Rider v1","Website live"]],
+    ["now","Flame",["Live chart track","Holder shield on","Weekly leaderboard"]],
+    ["","Blaze",["Online global leaderboard","New power-ups","Community skins"]],
+    ["","Inferno",["Tournaments with prize pool","Mobile app","More games"]]
+  ]
+};
+/* ====================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.tk').forEach(e => e.textContent = CONFIG.ticker);
+document.title = CONFIG.ticker + " Chart Rider";
+$('ca').textContent = CONFIG.contract;
+$('xlink').href = CONFIG.x;
+$('copyca').onclick = async () => { try { await navigator.clipboard.writeText(CONFIG.contract); $('copyca').textContent = 'Copied'; } catch { $('copyca').textContent = 'Copy failed'; } setTimeout(() => $('copyca').textContent = 'Copy', 1500); };
+$('stats').innerHTML = CONFIG.stats.map(([k,v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('');
+$('supply').textContent = CONFIG.supply;
+$('bars').innerHTML = CONFIG.split.map(([k,p,c]) => `<div class="bar"><div class="lab"><span>${esc(k)}</span><span>${p}%</span></div><div class="track"><div class="fill" style="width:${p}%;background:${c}"></div></div></div>`).join('');
+$('utils').innerHTML = CONFIG.utils.map(([t,d,path]) => `<div class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff7a2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><h3>${esc(t)}</h3><p>${esc(d.replaceAll('$WICK', CONFIG.ticker))}</p></div>`).join('');
+$('steps').innerHTML = CONFIG.steps.map(([t,d],i) => `<div class="step"><div class="n">${i+1}</div><h3>${esc(t.replaceAll('$WICK', CONFIG.ticker))}</h3><p>${esc(d)}</p></div>`).join('') ;
+$('steps').insertAdjacentHTML('afterend', `<p style="margin-top:22px"><a class="btn" href="${esc(CONFIG.buyUrl)}" rel="noopener">Open buy page</a></p>`);
+$('road').innerHTML = CONFIG.road.map(([st,t,items]) => `<div class="ph ${st}"><h3>${esc(t)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+$('soc').innerHTML = `<a href="${esc(CONFIG.x)}" rel="noopener">X</a><a href="${esc(CONFIG.telegram)}" rel="noopener">Telegram</a><a href="${esc(CONFIG.buyUrl)}" rel="noopener">Buy</a>`;
+
+/* ---- storage (per device) ---- */
+const KEY = 'wick-board-v1';
+let board = [];
+try { board = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+const saveBoard = () => { try { localStorage.setItem(KEY, JSON.stringify(board)); } catch {} };
+let global = false;
+const drawBoard = () => {
+  $('lbnote').textContent = global ? 'Top 20 this week, all players. Resets every Monday 00:00 UTC.' : 'Your best runs on this device. Weekly top scores get shouted out by the team on X.';
+  $('lb').innerHTML = board.length ? board.map((e,i) => `<li><span class="r">${i+1}</span><span>${esc(e.n)}</span><span class="s">${e.s}</span></li>`).join('') : '<li class="empty">No runs yet. Be the first flame on the board.</li>';
+  $('best').textContent = board[0]?.s || 0;
+};
+drawBoard();
+if (CONFIG.api) fetch(CONFIG.api.replace(/\/$/, '') + '/scores').then(r => r.json()).then(j => { if (Array.isArray(j.scores)) { global = true; board = j.scores; drawBoard(); } }).catch(() => {});
+
+/* ---- wallet ---- */
+let holder = false, wallet = null;
+const setShieldText = () => $('shieldtxt').textContent = holder ? 'Shield ready' : 'No shield';
+async function checkHolder(addr) {
+  if (!CONFIG.mint) return false;
+  try {
+    const r = await fetch(CONFIG.rpc, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0',id:1,method:'getTokenAccountsByOwner',params:[addr,{mint:CONFIG.mint},{encoding:'jsonParsed'}]})});
+    const j = await r.json();
+    return (j.result?.value || []).some(a => Number(a.account.data.parsed.info.tokenAmount.uiAmount) > 0);
+  } catch { return false; }
+}
+$('connect').onclick = async () => {
+  const p = window.phantom?.solana || window.solana;
+  if (!p) { $('connect').textContent = 'Open in Phantom'; setTimeout(() => $('connect').textContent = 'Connect wallet', 2500); return; }
+  try {
+    const res = await p.connect();
+    wallet = res.publicKey.toString();
+    $('connect').textContent = wallet.slice(0,4) + '…' + wallet.slice(-4);
+    holder = await checkHolder(wallet);
+    setShieldText();
+  } catch { $('connect').textContent = 'Connect wallet'; }
+};
+
+/* ---- game: the chart is the level ---- */
+const cv = $('cv'), ctx = cv.getContext('2d'), scr = $('screen');
+let W = 0, H = 0, dpr = 1;
+const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = scr.clientWidth; H = scr.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); if (!running) idle(); };
+
+/* seeded random so everyone gets the same track each day */
+const day = (() => { const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); })();
+let seed = day;
+const rnd = () => { seed = (seed*1664525 + 1013904223) % 4294967296; return seed/4294967296; };
+
+let candles = [], liveData = false;
+function makeCandles(n) {
+  const out = []; let p = 100;
+  for (let i = 0; i < n; i++) {
+    const o = p, mood = Math.sin(i/14)*0.6 + (rnd()-0.5)*2.4;
+    const c = Math.max(20, o * (1 + mood*0.035 + (rnd() < 0.06 ? -0.14 : 0) + (rnd() < 0.05 ? 0.12 : 0)));
+    out.push({o, c}); p = c;
+  }
+  return out;
+}
+async function loadCandles() {
+  if (CONFIG.pool) {
+    try {
+      const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${CONFIG.pool}/ohlcv/minute?aggregate=5&limit=300`);
+      const j = await r.json();
+      const list = (j.data?.attributes?.ohlcv_list || []).slice().reverse();
+      if (list.length > 40) { candles = list.map(k => ({o: +k[1], c: +k[4]})); liveData = true; }
+    } catch {}
+  }
+  if (!candles.length) candles = makeCandles(600);
+  buildTrack();
+  $('trackname').textContent = liveData ? `Live ${CONFIG.ticker} chart` : `Daily track #${day % 1000}`;
+  if (!running) idle();
+}
+
+let track = []; // {x, y01, pit, coin, up}
+function buildTrack() {
+  let lo = Infinity, hi = -Infinity;
+  candles.forEach(k => { lo = Math.min(lo, k.c); hi = Math.max(hi, k.c); });
+  track = candles.map((k, i) => {
+    const ch = (k.c - k.o) / k.o;
+    return { y01: (k.c - lo) / ((hi - lo) || 1), pit: i > 12 && ch < -0.09, coin: ch > 0.06, up: k.c >= k.o, got: false };
+  });
+  for (let i = 1; i < track.length; i++) if (track[i].pit && track[i-1].pit) track[i].pit = false; // pits stay jumpable
+}
+
+const SEG = () => Math.max(26, W*0.055);
+const groundY = v => H*0.88 - v*H*0.5;
+function heightAt(wx) {
+  const i = Math.floor(wx / SEG()), f = wx / SEG() - i;
+  const a = track[i % track.length], b = track[(i+1) % track.length];
+  if (!a) return {y: H, pit: true};
+  return {y: groundY(a.y01 + (b.y01 - a.y01)*f), pit: a.pit, i};
+}
+
+let runStart = 0, runMs = 0, runCandles = 0;
+let running = false, score = 0, coins = 0, t = 0, last = 0, shields = 0, sparks = [], hurt = 0;
+let camX = 0, speed = 0, py = 0, vy = 0, grounded = true, jumps = 0, best = 0, fallen = false;
+
+function drawBg() {
+  ctx.fillStyle = '#120a22'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = '#ffffff0b'; ctx.lineWidth = 1;
+  for (let y = H*0.2; y < H; y += H*0.17) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.fillStyle = '#ffffff10'; ctx.font = `700 ${Math.max(12, W/40)}px Outfit, sans-serif`;
+  ctx.fillText(liveData ? 'LIVE CHART' : 'TODAY’S CHART', 14, 24);
+}
+function drawTrack() {
+  const s = SEG(), first = Math.floor(camX / s) - 1, n = Math.ceil(W / s) + 3;
+  for (let k = 0; k < n; k++) {
+    const i = first + k; if (i < 0) continue;
+    const a = track[i % track.length], b = track[(i+1) % track.length];
+    const x0 = i*s - camX, x1 = x0 + s, y0 = groundY(a.y01), y1 = groundY(b.y01);
+    if (a.pit) {
+      ctx.fillStyle = '#ff3b5c22'; ctx.fillRect(x0, Math.min(y0,y1), s, H);
+      ctx.fillStyle = '#ff3b5c'; ctx.font = `700 ${Math.max(10, s*0.32)}px Outfit, sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('RUG', x0 + s/2, Math.min(y0,y1) - 8); ctx.textAlign = 'start';
+      continue;
+    }
+    ctx.fillStyle = a.up ? '#2fd27a1f' : '#ff3b5c1a';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineTo(x1, H); ctx.lineTo(x0, H); ctx.fill();
+    // candle body sitting on the line
+    const col = a.up ? '#2fd27a' : '#ff3b5c', bw = s*0.38, top = Math.min(y0, y1), bh = Math.max(6, Math.abs(y1 - y0));
+    ctx.fillStyle = col + '55'; ctx.fillRect(x0 + s/2 - bw/2, top + 6, bw, bh + 10);
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    if (a.coin && !a.got) {
+      const cx = x0 + s/2, cy = Math.min(y0,y1) - H*0.16;
+      ctx.fillStyle = '#ffc44d'; ctx.beginPath(); ctx.arc(cx, cy, Math.max(7, s*0.2), 0, 7); ctx.fill();
+      ctx.fillStyle = '#1a0f2e'; ctx.font = `800 ${Math.max(9, s*0.22)}px Outfit, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('W', cx, cy + Math.max(3, s*0.08)); ctx.textAlign = 'start';
+    }
+  }
+}
+function drawFlame(x, y, s, time) {
+  const f = 1 + Math.sin(time*18)*0.06;
+  ctx.save(); ctx.translate(x, y - 14*s); ctx.scale(s, s*f);
+  if (shields > 0) { ctx.strokeStyle = '#2fd27a'; ctx.lineWidth = 2/s; ctx.globalAlpha = 0.7 + Math.sin(time*6)*0.2; ctx.beginPath(); ctx.arc(0,-2,17,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.fillStyle = hurt > 0 ? '#ffffff' : '#ff7a2f';
+  ctx.beginPath(); ctx.moveTo(0,-16); ctx.bezierCurveTo(8,-6,11,0,11,5); ctx.arc(0,5,11,0,Math.PI); ctx.bezierCurveTo(-11,-2,-4,-6,0,-16); ctx.fill();
+  ctx.fillStyle = '#ffc44d'; ctx.beginPath(); ctx.moveTo(0,-4); ctx.bezierCurveTo(5,1,6,4,6,7); ctx.arc(0,7,6,0,Math.PI); ctx.bezierCurveTo(-6,3,-3,0,0,-4); ctx.fill();
+  ctx.fillStyle = '#1a0f2e'; ctx.beginPath(); ctx.arc(-3.5,4,1.6,0,7); ctx.arc(3.5,4,1.6,0,7); ctx.fill();
+  ctx.restore();
+}
+const PX = () => W*0.24;
+function idle() {
+  if (!track.length) { drawBg(); return; }
+  drawBg(); drawTrack();
+  const g = heightAt(camX + PX());
+  drawFlame(PX(), g.pit ? H*0.6 : g.y, Math.max(1, W/360), performance.now()/1000);
+}
+
+function jump() {
+  if (!running) return;
+  if (grounded || jumps < 2) { vy = -H*1.25; grounded = false; jumps++; }
+}
+function start() {
+  running = true; score = 0; coins = 0; t = 0; sparks = []; hurt = 0; camX = 0; jumps = 0; fallen = false;
+  track.forEach(p => p.got = false); runStart = performance.now();
+  speed = W*0.32; py = heightAt(PX()).y; vy = 0; grounded = true;
+  shields = holder ? 1 : 0;
+  $('shieldtxt').textContent = shields ? 'Shield up' : 'No shield';
+  $('over').hidden = true; $('saveform').hidden = true;
+  last = performance.now(); requestAnimationFrame(loop);
+}
+function end(why) {
+  running = false; runMs = Math.round(performance.now() - runStart); runCandles = Math.floor(camX / SEG());
+  $('otitle').textContent = why;
+  $('omsg').textContent = `You rode ${Math.floor(camX / SEG())} candles and scored ${score}. ${score > 0 && score >= (board[0]?.s || 0) ? 'New best on this device.' : 'Run it back.'}`;
+  $('saveform').hidden = score <= 0;
+  $('start').textContent = 'Ride again';
+  $('over').hidden = false;
+  setShieldText();
+}
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min((now - last)/1000, 0.04); last = now; t += dt;
+  const s = Math.max(1, W/360), x = camX + PX();
+  const here = heightAt(x), ahead = heightAt(x + 4);
+  const slope = (ahead.y - here.y) / 4; // + means downhill
+  speed = Math.min(W*1.1, Math.max(W*0.22, speed + (W*0.012 + slope*W*0.5)*dt));
+  camX += speed*dt;
+
+  vy += H*3.2*dt; py += vy*dt;
+  const g = heightAt(camX + PX());
+  if (!fallen && !g.pit && py >= g.y && vy >= 0) { py = g.y; vy = 0; grounded = true; jumps = 0; }
+  else grounded = false;
+
+  if (!fallen && g.pit && py > g.y + 14*s) {
+    if (shields > 0) { shields--; hurt = 0.4; vy = -H*1.5; py = g.y; $('shieldtxt').textContent = 'Shield used';
+      for (let i=0;i<16;i++) sparks.push({x:PX(),y:py,vx:(Math.random()-.5)*320,vy:-Math.random()*300,l:.6,c:'#ffffff'}); }
+    else fallen = true;
+  }
+  if (py > H + 40) { end('Rugged!'); return; }
+
+  // coins
+  const ci = Math.floor((camX + PX()) / SEG()), cp = track[ci % track.length];
+  if (cp && cp.coin && !cp.got) {
+    const cy = Math.min(groundY(cp.y01), groundY(track[(ci+1) % track.length].y01)) - H*0.16;
+    if (Math.abs((py - 14*s) - cy) < 26*s) { cp.got = true; coins++; for (let i=0;i<10;i++) sparks.push({x:PX(),y:cy,vx:(Math.random()-.5)*240,vy:-Math.random()*240,l:.6,c:'#ffc44d'}); }
+  }
+  score = Math.floor(camX / SEG())*10 + coins*50;
+  hurt = Math.max(0, hurt - dt);
+  sparks.forEach(p => { p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 500*dt; p.l -= dt; });
+  sparks = sparks.filter(p => p.l > 0);
+
+  drawBg(); drawTrack();
+  sparks.forEach(p => { ctx.globalAlpha = Math.max(0, p.l*1.6); ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 4, 4); });
+  ctx.globalAlpha = 1;
+  drawFlame(PX(), py, s, t);
+  $('score').textContent = score;
+  requestAnimationFrame(loop);
+}
+
+const ro = new ResizeObserver(fit); ro.observe(scr);
+loadCandles();
+$('start').onclick = start;
+$('saveform').onsubmit = async e => {
+  e.preventDefault();
+  const n = ($('pname').value.trim() || 'anon').slice(0,14);
+  $('saveform').hidden = true;
+  if (CONFIG.api) {
+    try {
+      const r = await fetch(CONFIG.api.replace(/\/$/, '') + '/score', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({name: n, score, candles: runCandles, coins, ms: runMs, wallet: wallet || ''})});
+      const j = await r.json();
+      if (r.ok) { global = true; board = j.scores; drawBoard(); $('omsg').textContent = `Posted. You are #${j.rank} this week.`; return; }
+      $('omsg').textContent = (j.error || 'Could not post') + '. Saved on this device instead.';
+    } catch { $('omsg').textContent = 'Leaderboard offline. Saved on this device instead.'; }
+  } else $('omsg').textContent = 'Saved. See the leaderboard below.';
+  if (global) return;
+  board.push({n, s: score}); board.sort((a,b) => b.s - a.s); board = board.slice(0,10);
+  saveBoard(); drawBoard();
+};
+scr.addEventListener('pointerdown', e => { if (e.target !== cv) return; e.preventDefault(); running ? jump() : start(); });
+addEventListener('keydown', e => {
+  if (document.activeElement.tagName === 'INPUT') return;
+  if ([' ','ArrowUp','w','Enter'].includes(e.key)) { e.preventDefault(); running ? jump() : start(); }
+});
+}
+</script>
+</body>
+</html>
