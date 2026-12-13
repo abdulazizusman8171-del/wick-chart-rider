@@ -125,7 +125,8 @@ section.band{padding:72px 0}
 
 <style>
 .tok{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
-.big{font-family:Bungee;font-size:clamp(44px,8vw,88px);line-height:1;color:var(--gold)}
+.tok>div:first-child{container-type:inline-size}
+.big{font-family:Bungee;font-size:min(10cqi,80px);line-height:1;color:var(--gold);white-space:nowrap;margin:4px 0 8px}
 .bars{display:grid;gap:14px}
 .bar .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
 .bar .track{height:16px;border-radius:99px;background:var(--bg2);overflow:hidden}
