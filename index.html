@@ -61,10 +61,24 @@ nav .links a:hover{color:var(--ink)}
 .hud span b{font-family:Bungee;font-weight:400;font-size:22px;color:var(--gold);margin-left:6px}
 .shield{color:var(--up)}
 .screen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-height:calc(100svh - 170px);min-height:260px;width:100%;background:#120a22;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-@media(max-width:600px){.screen{aspect-ratio:4/5}.cab{padding:10px;border-radius:20px}.hud{font-size:14px;padding:2px 4px 10px}.hud span b{font-size:18px}.over h3{font-size:26px}.over p{font-size:14px}.over input{width:100%}.over form .btn{width:100%;justify-content:center}}
+@media(max-width:600px){.screen{aspect-ratio:3/4}.cab{padding:10px;border-radius:20px}.hud{font-size:14px;padding:2px 4px 10px}.hud span b{font-size:18px}.over h3{font-size:26px}.over p{font-size:14px}.over input{width:100%}.over form .btn{width:100%;justify-content:center}}
 canvas{display:block;width:100%;height:100%}
 .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#120a22d9;color:#f6eefc}
 .over[hidden]{display:none}
+.over{overflow-y:auto;place-items:safe center;overscroll-behavior:contain}
+.prog{position:relative;height:8px;border-radius:99px;background:#120a22;margin:0 6px 10px}.prog[hidden]{display:none}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--fire),var(--gold))}
+.prog span{position:absolute;right:0;top:-18px;font-size:11px;font-weight:800;color:var(--gold)}
+#picker{margin:4px 0 14px}
+.modes{display:inline-flex;background:#1a0f2e;border:2px solid #3a2860;border-radius:12px;padding:3px;gap:3px;margin-bottom:10px}
+.modes button,.lv{font:800 14px Outfit,sans-serif;border:0;border-radius:9px;cursor:pointer;color:#cdbde6;background:transparent;min-height:36px;padding:0 14px}
+.modes button.on{background:var(--fire);color:#1a0f2e}
+.lvls{display:grid;grid-template-columns:repeat(5,minmax(0,40px));gap:6px;justify-content:center}
+.lv{background:#251642;padding:0;min-height:36px;color:#f6eefc}.lv.on{background:var(--gold);color:#1a0f2e}.lv:disabled{opacity:.45;cursor:not-allowed}
+.modes button:focus-visible,.lv:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:400px),(max-height:560px){.over{padding:12px}.over h3{font-size:22px;margin-bottom:6px}.over p{font-size:13px;margin-bottom:8px;line-height:1.4}#picker{margin:2px 0 10px}.modes{margin-bottom:6px}.modes button,.lv{min-height:32px;font-size:13px}.lvls{gap:5px;grid-template-columns:repeat(5,minmax(0,34px))}.over .btn{min-height:40px;padding:8px 16px}}
+@media(max-height:560px) and (min-width:560px){.lvls{grid-template-columns:repeat(10,minmax(0,34px))}}
+@media(max-height:460px){.over h3{font-size:19px;margin-bottom:2px}.over p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}#picker{margin:0 0 6px}.modes{margin-bottom:4px}.modes button,.lv{min-height:30px}.over .btn{min-height:36px;padding:6px 14px}.over form{margin:4px 0}}
 .over h3{font-size:clamp(26px,4vw,40px);color:var(--fire)}
 .over p{margin:0 0 14px;color:#cdbde6}
 .over form[hidden]{display:none}
@@ -75,20 +89,22 @@ canvas{display:block;width:100%;height:100%}
 <header id="top"><div class="wrap hero">
   <div>
     <h1>The chart is the level.</h1>
-    <p class="lead"><span class="tk">$WICK</span> turns its own price chart into a game. Every candle becomes terrain: pumps are hills, dumps are slopes, and rugs are pits you jump. Same track for everyone, every day.</p>
+    <p class="lead"><span class="tk">$WICK</span> turns its own price chart into a game. Every candle becomes terrain: pumps are hills, dumps are slopes, and rugs are pits you jump. Ride 10 levels to the ATH, then go endless for the leaderboard.</p>
     <div class="ca"><span>CA</span><code id="ca"></code><button type="button" id="copyca">Copy</button></div>
     <div class="ctas"><a class="btn" href="#buy">Buy <span class="tk">$WICK</span></a><a class="btn ghost" id="xlink" href="#" rel="noopener">Join on X</a></div>
     <p class="sample">Contract address, socials and token numbers are placeholders until launch.</p>
   </div>
   <div class="cab" id="play">
     <div class="hud"><span>Score<b id="score">0</b></span><span>Best<b id="best">0</b></span><span id="trackname">Loading track</span><span class="shield" id="shieldtxt">No shield</span></div>
+    <div class="prog" id="prog" hidden><i id="progbar"></i><span aria-hidden="true">ATH</span></div>
     <div class="screen" id="screen">
       <canvas id="cv" aria-label="Chart Rider game"></canvas>
       <div class="over" id="over">
         <div>
           <h3 id="otitle">Chart Rider</h3>
-          <p id="omsg">Tap, Space or ↑ to jump (double jump works). Clear the RUG pits, which get wider as your score climbs. Dodge the ▼ dump candles (−30) and grab the gold coins (+50).</p>
+          <p id="omsg">Reach the ATH flag to clear each level. Tap, Space or ↑ to jump.</p>
           <form id="saveform" hidden><input id="pname" maxlength="14" placeholder="Your name" autocomplete="off"><button class="btn" type="submit">Save score</button></form>
+          <div id="picker"></div>
           <button class="btn" id="start" type="button">Play</button>
         </div>
       </div>
@@ -224,7 +240,7 @@ const CONFIG = {
   utils: [
     ["Price action = level design","At launch the track is read from the live chart. A big pump makes a ramp; a hard dump opens a rug pit. Holders shape the game by trading.","M4 20h16M7 16V8M12 16V4M17 16v-6"],
     ["Holder shield","Wallets holding $WICK start each run with a shield that bounces them out of one rug pit.","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
-    ["Weekly board","Top scores each week get featured on X and a share of the game-rewards wallet.","M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"]
+    ["10 levels to the ATH","Each level ends at an all-time-high flag and gets faster, with wider rugs and SELL walls. Beat all 10, then chase the weekly board in Endless.","M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"]
   ],
   steps: [
     ["Get Phantom","Install the Phantom wallet app or browser extension and create a wallet."],
@@ -299,12 +315,10 @@ const cv = $('cv'), ctx = cv.getContext('2d'), scr = $('screen');
 let W = 0, H = 0, dpr = 1;
 const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = scr.clientWidth; H = scr.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); if (!running) idle(); };
 
-/* seeded random so everyone gets the same track each day */
+/* seeded random: the daily track and every level are the same for everyone */
 const day = (() => { const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); })();
 let seed = day;
 const rnd = () => { seed = (seed*1664525 + 1013904223) % 4294967296; return seed/4294967296; };
-
-let candles = [], liveData = false;
 function makeCandles(n) {
   const out = []; let p = 100;
   for (let i = 0; i < n; i++) {
@@ -314,59 +328,102 @@ function makeCandles(n) {
   }
   return out;
 }
+
+/* ---- levels: each ends at an ATH flag; everything gets harder level by level ---- */
+const LEVELS = [
+  {name:'First Candle'}, {name:'Green Days'}, {name:'Sell Wall'}, {name:'Paper Hands'}, {name:'Whale Watch'},
+  {name:'Bear Market'}, {name:'Liquidation'}, {name:'Capitulation'}, {name:'Final Pump'}, {name:'To the Moon'}
+].map((lv, k) => { const L = k + 1; return {...lv, L,
+  len: 70 + 14*k,                                   // candles to the ATH flag: 70 at level 1, 196 at level 10
+  speed0: 0.28 + 0.015*L, cap: 0.5 + 0.03*L,        // start and top speed, in screen widths per second
+  accel: 0.006 + 0.0006*L,
+  rugW: [2,2,3,3,4,4,5,6,7,8].at(k),                // rug width in candles
+  rugQ: 0.04 + 0.005*L,                             // share of candles that become rugs
+  gap: Math.max(5, 9 - Math.floor(L/2)),            // candles of ground after each rug
+  dumpQ: 0.06 + 0.01*L,                             // share that are dumps (includes rugs)
+  wallRate: L < 3 ? 0 : 0.03 + 0.012*(L-3),         // sell walls from level 3
+  wallH: Math.min(0.14, 0.07 + 0.008*L)             // wall height as a share of screen height (a single jump peaks at 0.22)
+}; });
+const ENDLESS = {len: Infinity, speed0: 0.3, cap: 0.6, accel: 0.008, rugQ: 0.05, gap: 7, dumpQ: 0.11, wallRate: 0.06, wallH: 0.11};
+const LKEY = 'wick-level-v1';
+let unlocked = 1;
+try { unlocked = Math.min(LEVELS.length, Math.max(1, +localStorage.getItem(LKEY) || 1)); } catch {}
+const saveUnlocked = () => { try { localStorage.setItem(LKEY, String(unlocked)); } catch {} };
+
+let mode = 'levels', level = unlocked, P = LEVELS.at(level - 1);
+let endlessCandles = [], liveData = false, candles = [], track = [];
+
+function buildTrack(cs, p) {
+  let lo = Infinity, hi = -Infinity;
+  cs.forEach(k => { lo = Math.min(lo, k.c); hi = Math.max(hi, k.c); });
+  // rank candles within this chart, so calm and wild charts play alike
+  const chg = cs.map(k => (k.c - k.o) / k.o), sorted = [...chg].sort((a, b) => a - b);
+  const q = f => sorted.at(Math.min(sorted.length - 1, Math.floor(sorted.length * f)));
+  const rugMax = Math.min(q(p.rugQ), -0.001), dumpMax = Math.min(q(p.dumpQ), -0.001), coinMin = Math.max(q(0.96), 0.001);
+  return cs.map((k, i) => { const ch = chg.at(i);
+    return { y01: (k.c - lo) / ((hi - lo) || 1), rug: ch <= rugMax, dump: ch <= dumpMax, coin: ch >= coinMin, up: k.c >= k.o, wr: rnd() }; });
+}
+function selectTrack() {
+  if (mode === 'levels') {
+    P = LEVELS.at(level - 1);
+    seed = 90001 + level*7919;
+    candles = makeCandles(P.len + 40);
+    // the last stretch climbs to the ATH so the flag sits on a peak
+    const top = Math.max(...candles.map(k => k.c));
+    for (let i = P.len - 8, j = 0; i < candles.length; i++, j++) { const o = candles.at(i - 1).c, c = i < P.len ? o + (top*1.08 - o) / (P.len - i) : top*1.08; candles[i] = {o, c}; }
+  } else { P = ENDLESS; candles = endlessCandles; }
+  track = buildTrack(candles, P);
+  pitSpan = []; wallH = []; resolved = -1; nextFree = 0; camX = 0;
+  $('trackname').textContent = mode === 'levels' ? `Level ${level} · ${P.name}` : (liveData ? `Live ${CONFIG.ticker} chart` : `Daily track #${day % 1000}`);
+  $('prog').hidden = mode !== 'levels'; $('progbar').style.width = '0%';
+  if (!running) idle();
+}
 async function loadCandles() {
+  seed = day; endlessCandles = makeCandles(600);
   if (CONFIG.pool) {
     try {
       const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${CONFIG.pool}/ohlcv/minute?aggregate=5&limit=300`);
       const j = await r.json();
       const list = (j.data?.attributes?.ohlcv_list || []).slice().reverse();
-      if (list.length > 40) { candles = list.map(k => ({o: +k[1], c: +k[4]})); liveData = true; }
+      if (list.length > 40) { endlessCandles = list.map(k => ({o: +k[1], c: +k[4]})); liveData = true; }
     } catch {}
   }
-  if (!candles.length) candles = makeCandles(600);
-  buildTrack();
-  $('trackname').textContent = liveData ? `Live ${CONFIG.ticker} chart` : `Daily track #${day % 1000}`;
-  if (!running) idle();
+  if (mode === 'endless' && !running) selectTrack();
 }
 
-let track = []; // {x, y01, pit, coin, up}
-function buildTrack() {
-  let lo = Infinity, hi = -Infinity;
-  candles.forEach(k => { lo = Math.min(lo, k.c); hi = Math.max(hi, k.c); });
-  // rank candles within this chart: sharpest 5% of drops = rugs, next 6% = dumps, top 4% of pumps = coins
-  const chg = candles.map(k => (k.c - k.o) / k.o), sorted = [...chg].sort((a, b) => a - b);
-  const q = f => sorted.at(Math.min(sorted.length - 1, Math.floor(sorted.length * f)));
-  const rugMax = Math.min(q(0.05), -0.001), dumpMax = Math.min(q(0.11), -0.001), coinMin = Math.max(q(0.96), 0.001);
-  track = candles.map((k, i) => {
-    const ch = chg.at(i);
-    return { y01: (k.c - lo) / ((hi - lo) || 1), rug: ch <= rugMax, dump: ch <= dumpMax, coin: ch >= coinMin, up: k.c >= k.o };
-  });
-}
-
-/* Rugs: a big red candle opens a pit whose width (in candles) grows with the score.
-   Pits are resolved left to right so two never touch, and each keeps the width it had when it first appeared. */
-const PIT_GAP = 20;                                   // look-back window when checking spacing between rugs
-const pitWidthFor = sc => Math.min(10, 2 + Math.floor(sc / 1000));  // 2 candles at start, +1 per 1,000 points, max 10
-let pitSpan = [], resolved = -1;
-function resolvePits(upTo) {
+/* ---- hazards, resolved left to right so they never stack up unfairly ---- */
+const rugWidth = () => mode === 'levels' ? P.rugW : Math.min(10, 2 + Math.floor(score / 1000)); // endless: +1 per 1,000 points
+const wallsOn = () => mode === 'levels' ? P.wallRate > 0 : score >= 1500;                       // endless: walls from 1,500 points
+let pitSpan = [], wallH = [], resolved = -1, nextFree = 0;
+const capNow = () => mode === 'levels' ? P.cap : Math.min(0.8, P.cap + score / 50000);
+const floorNow = () => Math.max(0.22, P.speed0 * 0.9);   // climbs never slow you below this
+// Fairness: every rug can be cleared with a double jump at the current speed, and after any hazard there is
+// enough ground to land and take off again at the level's top speed.
+function resolveHazards(upTo) {
+  const N = track.length, seg = SEG(), vNow = Math.max(speed, W*P.speed0) / seg, vMin = floorNow()*W / seg, vTop = capNow()*W / seg;
   for (let j = resolved + 1; j <= upTo; j++) {
-    let span = 0;
-    if (j > 14 && track[j % track.length].rug) {
-      let clear = true;
-      for (let k = Math.max(0, j - PIT_GAP); k < j; k++) if (pitSpan[k] && k + pitSpan[k] + 7 > j) { clear = false; break; }   // 7+ candles of ground after each rug
-      if (clear) span = pitWidthFor(score);
+    const a = track[j % N], free = j > 14 && j < P.len - 3 && j >= nextFree;
+    let span = 0, wh = 0;
+    if (free && a.rug) {
+      span = Math.min(rugWidth(), Math.max(2, Math.floor(vMin * 1.05)), P.len - 3 - j);   // a double jump covers ~1.2 s even at the slowest speed
+      const needsDouble = span + 1 > vNow * 0.7;   // a single jump covers about 0.77 s of travel
+      nextFree = j + Math.max(span + P.gap, Math.ceil(vTop * (needsDouble ? 1.35 : 0.9)) + 2);
+    } else if (free && wallsOn() && a.wr < P.wallRate && a.y01 - track[(j - 2) % N].y01 < 0.06) {   // no walls atop steep climbs
+      wh = P.wallH; nextFree = j + Math.ceil(vTop * 0.9) + 2;
     }
-    pitSpan[j] = span;
+    pitSpan[j] = span; wallH[j] = wh;
   }
   resolved = Math.max(resolved, upTo);
 }
-function pitAt(i) {               // {start, span} if candle i is inside a rug pit
+function pitAt(i, noResolve) {     // {start, span} if candle i is inside a rug pit
   if (i < 0) return null;
-  resolvePits(i);
+  if (!noResolve) resolveHazards(i);
   for (let j = i; j > i - 11 && j >= 0; j--) if (pitSpan[j] && i - j < pitSpan[j]) return {start: j, span: pitSpan[j]};
   return null;
 }
-const isDump = i => { const a = track[i % track.length]; return a && a.dump && !a.up && !pitAt(i); };
+const wallAt = i => { if (i < 0) return 0; resolveHazards(i); return brokenWalls.has(i) ? 0 : (wallH[i] || 0); };
+const isDump = i => { const a = track[i % track.length]; return a && a.dump && !a.up && i < P.len - 3 && !pitAt(i); };
+const hasCoin = i => { const a = track[i % track.length]; return a && a.coin && i < P.len && !pitAt(i); };
 
 const SEG = () => Math.max(26, W*0.055);
 const groundY = v => H*0.88 - v*H*0.5;
@@ -379,15 +436,21 @@ function heightAt(wx) {
 
 let runStart = 0, runMs = 0, runCandles = 0;
 let running = false, score = 0, coins = 0, dumps = 0, t = 0, last = 0, shields = 0, sparks = [], hurt = 0, pops = [];
-let gotCoins = new Set(), hitDumps = new Set(), lastGround = 0;
-let camX = 0, speed = 0, py = 0, vy = 0, grounded = true, jumps = 0, best = 0, fallen = false;
+let gotCoins = new Set(), hitDumps = new Set(), brokenWalls = new Set(), lastGround = 0;
+let camX = 0, speed = 0, py = 0, vy = 0, grounded = true, jumps = 0, fallen = false;
 
 function drawBg() {
   ctx.fillStyle = '#120a22'; ctx.fillRect(0,0,W,H);
   ctx.strokeStyle = '#ffffff0b'; ctx.lineWidth = 1;
   for (let y = H*0.2; y < H; y += H*0.17) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-  ctx.fillStyle = '#ffffff10'; ctx.font = `700 ${Math.max(12, W/40)}px Outfit, sans-serif`;
-  ctx.fillText(liveData ? 'LIVE CHART' : 'TODAY’S CHART', 14, 24);
+  ctx.fillStyle = '#ffffff14'; ctx.font = `700 ${Math.max(12, W/40)}px Outfit, sans-serif`;
+  ctx.fillText(mode === 'levels' ? `LEVEL ${level} · ${P.name.toUpperCase()}` : (liveData ? 'LIVE CHART' : 'TODAY\u2019S CHART'), 14, 24);
+}
+function drawFlag(x, y, s) {
+  const ph = Math.max(60, H*0.2);
+  ctx.fillStyle = '#f6eefc'; ctx.fillRect(x - 1.5, y - ph, 3, ph);
+  ctx.fillStyle = '#ffc44d'; ctx.beginPath(); ctx.moveTo(x + 1.5, y - ph); ctx.lineTo(x + 1.5 + s*1.3, y - ph + s*0.38); ctx.lineTo(x + 1.5, y - ph + s*0.76); ctx.fill();
+  ctx.fillStyle = '#1a0f2e'; ctx.font = `800 ${Math.max(10, s*0.3)}px Outfit, sans-serif`; ctx.fillText('ATH', x + 4, y - ph + s*0.48);
 }
 function drawTrack() {
   const s = SEG(), first = Math.floor(camX / s) - 1, n = Math.ceil(W / s) + 3;
@@ -398,9 +461,9 @@ function drawTrack() {
     const pit = pitAt(i);
     if (pit) {
       const lip = groundY(track[pit.start % track.length].y01);
-      ctx.fillStyle = '#06030c'; ctx.fillRect(x0, lip, s + 1, H);                         // dark hole
+      ctx.fillStyle = '#06030c'; ctx.fillRect(x0, lip, s + 1, H);
       ctx.fillStyle = '#ff3b5c'; const edge = Math.max(2, s*0.06);
-      if (i === pit.start) ctx.fillRect(x0, lip, edge, H);                                  // red cliff edges
+      if (i === pit.start) ctx.fillRect(x0, lip, edge, H);
       if (i === pit.start + pit.span - 1) ctx.fillRect(x1 - edge, groundY(track[(i+1) % track.length].y01), edge, H);
       if (i === pit.start + Math.floor((pit.span - 1) / 2)) {
         const cx = x0 + (pit.span % 2 ? s/2 : s);
@@ -412,19 +475,27 @@ function drawTrack() {
     const dump = isDump(i);
     ctx.fillStyle = a.up ? '#2fd27a1f' : '#ff3b5c1a';
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineTo(x1, H); ctx.lineTo(x0, H); ctx.fill();
-    // candle body sitting on the line
     const col = a.up ? '#2fd27a' : '#ff3b5c', bw = s*0.38, top = Math.min(y0, y1), bh = Math.max(6, Math.abs(y1 - y0));
     ctx.fillStyle = col + '55'; ctx.fillRect(x0 + s/2 - bw/2, top + 6, bw, bh + 10);
     ctx.strokeStyle = col; ctx.lineWidth = dump ? 5 : 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    if (dump && !hitDumps.has(i)) {          // dump marker: a red down-arrow above the candle
+    if (dump && !hitDumps.has(i)) {
       const cx = x0 + s/2, cy = Math.min(y0, y1) - Math.max(14, s*0.45), r = Math.max(5, s*0.16);
       ctx.fillStyle = '#ff3b5c'; ctx.beginPath(); ctx.moveTo(cx - r, cy - r*0.6); ctx.lineTo(cx + r, cy - r*0.6); ctx.lineTo(cx, cy + r*0.8); ctx.fill();
     }
-    if (a.coin && !gotCoins.has(i)) {
+    const wh = wallAt(i);
+    if (wh) {                                   // sell wall: a solid red bar standing on the track
+      const cx = x0 + s/2, base = (y0 + y1) / 2, hh = wh*H, ww = Math.max(8, s*0.34);
+      ctx.fillStyle = '#ff3b5c'; ctx.fillRect(cx - ww/2, base - hh, ww, hh + 4);
+      ctx.fillStyle = '#7a1022'; for (let yy = base - hh + 6; yy < base; yy += 10) ctx.fillRect(cx - ww/2, yy, ww, 3);
+      ctx.fillStyle = '#ff3b5c'; ctx.font = `800 ${Math.max(10, s*0.28)}px Outfit, sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('SELL', cx, base - hh - 6); ctx.textAlign = 'start';
+    }
+    if (hasCoin(i) && !gotCoins.has(i)) {
       const cx = x0 + s/2, cy = Math.min(y0,y1) - H*0.16;
       ctx.fillStyle = '#ffc44d'; ctx.beginPath(); ctx.arc(cx, cy, Math.max(7, s*0.2), 0, 7); ctx.fill();
       ctx.fillStyle = '#1a0f2e'; ctx.font = `800 ${Math.max(9, s*0.22)}px Outfit, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('W', cx, cy + Math.max(3, s*0.08)); ctx.textAlign = 'start';
     }
+    if (i === P.len) drawFlag(x0, y0, s);
   }
 }
 function drawFlame(x, y, s, time) {
@@ -438,11 +509,34 @@ function drawFlame(x, y, s, time) {
   ctx.restore();
 }
 const PX = () => W*0.24;
+const FS = () => Math.max(1, Math.min(W/360, H/240));
 function idle() {
   if (!track.length) { drawBg(); return; }
   drawBg(); drawTrack();
   const g = heightAt(camX + PX());
-  drawFlame(PX(), g.pit ? H*0.6 : g.y, Math.max(1, Math.min(W/360, H/240)), performance.now()/1000);
+  drawFlame(PX(), g.pit ? H*0.6 : g.y, FS(), performance.now()/1000);
+}
+
+/* ---- overlay: pick a mode and a level ---- */
+function renderPicker() {
+  const chips = LEVELS.map(lv => { const locked = lv.L > unlocked;
+    return `<button type="button" class="lv${mode === 'levels' && lv.L === level ? ' on' : ''}" data-l="${lv.L}" ${locked ? 'disabled aria-label="Level ' + lv.L + ' locked"' : 'aria-label="Level ' + lv.L + ': ' + lv.name + '"'}>${locked ? '\ud83d\udd12' : lv.L}</button>`; }).join('');
+  $('picker').innerHTML = `<div class="modes"><button type="button" data-m="levels" class="${mode === 'levels' ? 'on' : ''}">Levels</button><button type="button" data-m="endless" class="${mode === 'endless' ? 'on' : ''}">Endless</button></div>` +
+    (mode === 'levels' ? `<div class="lvls">${chips}</div>` : '');
+  $('start').textContent = mode === 'levels' ? `Play level ${level}` : 'Ride endless';
+}
+$('picker').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled || running) return;
+  if (b.dataset.m) mode = b.dataset.m;
+  if (b.dataset.l) { mode = 'levels'; level = +b.dataset.l; }
+  $('saveform').hidden = true;
+  $('otitle').textContent = mode === 'levels' ? `Level ${level}: ${LEVELS.at(level - 1).name}` : 'Endless ride';
+  $('omsg').textContent = mode === 'levels' ? levelBrief(level) : 'Ride as far as you can. Rugs widen as your score climbs, and sell walls appear after 1,500 points.';
+  selectTrack(); renderPicker();
+});
+function levelBrief(L) {
+  const lv = LEVELS.at(L - 1);
+  return `Reach the ATH flag (${lv.len} candles). Rugs are ${lv.rugW} candles wide` + (lv.wallRate ? ', and SELL walls block the way.' : '.') + ' Tap, Space or \u2191 to jump; double jump works.';
 }
 
 function jump() {
@@ -451,30 +545,50 @@ function jump() {
   else if (jumps < 2) { vy = -H*0.95; jumps = 2; }
 }
 function start() {
+  if (mode === 'levels' && level > unlocked) level = unlocked;
+  selectTrack();
+  speed = W*P.speed0;
   running = true; score = 0; coins = 0; dumps = 0; t = 0; sparks = []; pops = []; hurt = 0; camX = 0; jumps = 0; fallen = false;
-  gotCoins = new Set(); hitDumps = new Set(); pitSpan = []; resolved = -1; runStart = performance.now();
-  speed = W*0.3; py = heightAt(PX()).y; vy = 0; grounded = true;
+  gotCoins = new Set(); hitDumps = new Set(); brokenWalls = new Set(); pitSpan = []; wallH = []; resolved = -1; nextFree = 0; runStart = performance.now();
+  py = heightAt(PX()).y; vy = 0; grounded = true;
   shields = holder ? 1 : 0;
   $('shieldtxt').textContent = shields ? 'Shield up' : 'No shield';
   $('over').hidden = true; $('saveform').hidden = true;
   last = performance.now(); requestAnimationFrame(loop);
 }
+function stopRun() { running = false; runMs = Math.round(performance.now() - runStart); runCandles = Math.floor(camX / SEG()); setShieldText(); }
 function end(why) {
-  running = false; runMs = Math.round(performance.now() - runStart); runCandles = Math.floor(camX / SEG());
+  stopRun();
   $('otitle').textContent = why;
-  $('omsg').textContent = `You rode ${Math.floor(camX / SEG())} candles and scored ${score}. ${score > 0 && score >= (board[0]?.s || 0) ? 'New best on this device.' : 'Run it back.'}`;
+  const pct = Math.min(99, Math.floor(runCandles / P.len * 100));
+  $('omsg').textContent = mode === 'levels'
+    ? `Level ${level}: you made it ${pct}% of the way to the ATH and scored ${score}.`
+    : `You rode ${runCandles} candles and scored ${score}. ${score > 0 && score >= (board[0]?.s || 0) ? 'New best on this device.' : 'Run it back.'}`;
   $('saveform').hidden = score <= 0;
-  $('start').textContent = 'Ride again';
+  renderPicker(); if (mode === 'levels') $('start').textContent = `Retry level ${level}`; else $('start').textContent = 'Ride again';
   $('over').hidden = false;
-  setShieldText();
 }
+function complete() {
+  stopRun();
+  const final = level === LEVELS.length;
+  if (!final && level >= unlocked) { unlocked = level + 1; saveUnlocked(); }
+  $('otitle').textContent = final ? 'You reached the moon!' : `Level ${level} cleared!`;
+  $('omsg').textContent = `${score} points, ${coins} coin${coins === 1 ? '' : 's'}.` + (final ? ' Every level beaten. Try Endless for the leaderboard.' : ` Next up: level ${level + 1}, ${LEVELS.at(level).name}.`);
+  $('saveform').hidden = score <= 0;
+  if (!final) level += 1;
+  renderPicker(); if (final) { mode = 'endless'; renderPicker(); }
+  $('over').hidden = false;
+  for (let i = 0; i < 40; i++) sparks.push({x: W*0.5 + (Math.random()-.5)*W*0.6, y: H*0.3, vx: (Math.random()-.5)*300, vy: -Math.random()*300, l: 1, c: ['#ffc44d','#2fd27a','#ff7a2f'].at(i % 3)});
+}
+
 function loop(now) {
   if (!running) return;
   const dt = Math.min((now - last)/1000, 0.04); last = now; t += dt;
-  const s = Math.max(1, Math.min(W/360, H/240)), x = camX + PX();
+  const s = FS(), x = camX + PX();
   const here = heightAt(x), ahead = heightAt(x + 4);
   const slope = (ahead.y - here.y) / 4; // + means downhill
-  speed = Math.min(W*0.6, Math.max(W*0.22, speed + (W*0.008 + slope*W*0.35)*dt));
+  const cap = mode === 'levels' ? P.cap : Math.min(0.8, P.cap + score / 50000);
+  speed = Math.min(W*cap, Math.max(W*floorNow(), speed + (W*P.accel + slope*W*0.35)*dt));
   camX += speed*dt;
 
   vy += H*3.0*dt; py += vy*dt;
@@ -490,19 +604,32 @@ function loop(now) {
   }
   if (py > H + 40) { end('Rugged!'); return; }
 
+  const ci = Math.floor((camX + PX()) / SEG());
+  // sell walls: touching one ends the run (a holder shield smashes it instead)
+  for (const wi of [ci - 1, ci, ci + 1]) {
+    const wh = wallAt(wi); if (!wh) continue;
+    const a = track[wi % track.length], b = track[(wi+1) % track.length];
+    const wx = wi*SEG() + SEG()/2 - camX, base = (groundY(a.y01) + groundY(b.y01)) / 2, ww = Math.max(8, SEG()*0.34);
+    if (Math.abs(PX() - wx) < ww/2 + 6*s && py > base - wh*H + 4) {
+      if (shields > 0) { shields--; brokenWalls.add(wi); hurt = 0.4; $('shieldtxt').textContent = 'Shield used';
+        for (let i=0;i<16;i++) sparks.push({x:wx,y:base - wh*H/2,vx:(Math.random()-.2)*320,vy:-Math.random()*300,l:.6,c:'#ff3b5c'}); }
+      else { end('Sold off!'); return; }
+    }
+  }
   // coins
-  const ci = Math.floor((camX + PX()) / SEG()), cp = track[ci % track.length];
-  if (cp && cp.coin && !gotCoins.has(ci) && !pitAt(ci)) {
+  const cp = track[ci % track.length];
+  if (hasCoin(ci) && !gotCoins.has(ci)) {
     const cy = Math.min(groundY(cp.y01), groundY(track[(ci+1) % track.length].y01)) - H*0.16;
     if (Math.abs((py - 14*s) - cy) < 26*s) { gotCoins.add(ci); coins++; pops.push({x:PX(), y:cy - 10, txt:'+50', c:'#ffc44d', l:0.9});
       for (let i=0;i<10;i++) sparks.push({x:PX(),y:cy,vx:(Math.random()-.5)*240,vy:-Math.random()*240,l:.6,c:'#ffc44d'}); }
   }
-  // dumps: landing on (or running over) a marked dump candle costs 30 points; jump over it to dodge
+  // dumps: landing on a marked dump candle costs 30 points; jump over it to dodge
   if (grounded && isDump(ci) && !hitDumps.has(ci)) {
     hitDumps.add(ci); dumps++; hurt = 0.25; pops.push({x:PX(), y:py - 40*s, txt:'-30', c:'#ff3b5c', l:0.9});
     for (let i=0;i<8;i++) sparks.push({x:PX(),y:py,vx:(Math.random()-.5)*200,vy:-Math.random()*160,l:.5,c:'#ff3b5c'});
   }
   score = Math.max(0, Math.floor(camX / SEG())*10 + coins*50 - dumps*30);
+  if (mode === 'levels') { $('progbar').style.width = Math.min(100, ci / P.len * 100) + '%'; if (ci >= P.len) { $('score').textContent = score; complete(); return; } }
   hurt = Math.max(0, hurt - dt);
   sparks.forEach(p => { p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 500*dt; p.l -= dt; });
   sparks = sparks.filter(p => p.l > 0);
@@ -519,6 +646,8 @@ function loop(now) {
 }
 
 const ro = new ResizeObserver(fit); ro.observe(scr);
+selectTrack(); renderPicker();
+$('otitle').textContent = `Level ${level}: ${P.name}`; $('omsg').textContent = levelBrief(level);
 loadCandles();
 $('start').onclick = start;
 $('saveform').onsubmit = async e => {
